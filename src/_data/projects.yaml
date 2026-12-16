@@ -14,6 +14,9 @@ active_within_days: 365
 projects:
   - repo: xmas
   - repo: pass-macos
+  - repo: dm
+    blurb: A tabletop role-playing game for a party of friends, played in the browser, with Claude as the Dungeon Master.
+    url: https://dm.quuux.org
   - repo: markdown-viewer
   - repo: rogue
   - repo: liminal
