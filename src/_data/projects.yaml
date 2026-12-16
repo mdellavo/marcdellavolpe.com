@@ -1,0 +1,20 @@
+# Featured projects on the home page.
+#
+# Projects are shown in this order, but only if the repo has had a commit
+# within the last `active_within_days` days. Inactive ones are hidden
+# automatically and reappear when you commit to them again.
+#
+# Fields:
+#   repo:  GitHub repo name under github.com/mdellavo (required)
+#   blurb: description to show instead of the GitHub description (optional)
+#   url:   link for the card title instead of the repo homepage (optional)
+
+active_within_days: 365
+
+projects:
+  - repo: xmas
+  - repo: pass-macos
+  - repo: markdown-viewer
+  - repo: rogue
+  - repo: liminal
+  - repo: goosemas

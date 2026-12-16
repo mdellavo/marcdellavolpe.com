@@ -21,31 +21,15 @@ bodyClass: home
   <ul class="cards" role="list">
     {%- for p in github.featured %}
     <li class="card">
-      <h3><a href="{{ p.homepage or p.url }}">{{ p.name }}</a></h3>
+      <h3><a href="{{ p.url }}">{{ p.name }}</a></h3>
       {% if p.description %}<p>{{ p.description }}</p>{% endif %}
       <p class="meta">
         {% if p.language %}<span class="lang" data-lang="{{ p.language }}">{{ p.language }}</span>{% endif %}
-        <span>updated <time datetime="{{ p.pushedAt }}">{{ p.pushedAt | timeAgo }}</time></span>
-        {% if p.homepage %}<a href="{{ p.url }}">source</a>{% endif %}
+        <span>last commit <time datetime="{{ p.lastCommit }}">{{ p.lastCommit | timeAgo }}</time></span>
+        {% if p.url != p.sourceUrl %}<a href="{{ p.sourceUrl }}">source</a>{% endif %}
       </p>
     </li>
     {%- endfor %}
   </ul>
-</section>
-{% endif %}
-
-{% if github.recent.length %}
-<section aria-labelledby="recent-heading">
-  <h2 id="recent-heading">Recently active</h2>
-  <ul class="recent" role="list">
-    {%- for r in github.recent %}
-    <li>
-      <a href="{{ r.url }}">{{ r.name }}</a>
-      {% if r.description %}<span class="muted">{{ r.description }}</span>{% endif %}
-      <span class="meta">{% if r.language %}<span class="lang" data-lang="{{ r.language }}">{{ r.language }}</span>{% endif %}<time datetime="{{ r.pushedAt }}">{{ r.pushedAt | monthYear }}</time></span>
-    </li>
-    {%- endfor %}
-  </ul>
-  <p><a href="https://github.com/{{ site.github }}?tab=repositories">All repositories →</a></p>
 </section>
 {% endif %}
