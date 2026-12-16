@@ -1,62 +1,61 @@
-// Pulls public repos from the GitHub API at build time.
-// Locally, responses are cached in .cache/ for a day. In CI the nightly
-// workflow rebuilds so the site picks up new activity automatically.
+// Builds the featured project list from src/_data/projects.yaml plus the
+// GitHub API, at build time. Only repos with a commit inside the configured
+// window are returned. Locally, API responses are cached in .cache/ for a day;
+// the nightly CI build picks up new commits automatically.
 import Fetch from "@11ty/eleventy-fetch";
+import yaml from "js-yaml";
 import { readFile } from "node:fs/promises";
 
 const USER = "mdellavo";
-const config = JSON.parse(await readFile(new URL("./projects.json", import.meta.url)));
+const config = yaml.load(await readFile(new URL("./projects.yaml", import.meta.url), "utf8"));
 
-async function fetchRepos() {
-  const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
-  const repos = [];
-  for (let page = 1; page <= 5; page++) {
-    // /users/:user/repos only ever returns public repos, even with a token.
-    const url = `https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed&page=${page}`;
-    const batch = await Fetch(url, { duration: "1d", type: "json", fetchOptions: { headers } });
-    repos.push(...batch);
-    if (batch.length < 100) break;
+const api = (path) =>
+  Fetch(`https://api.github.com${path}`, { duration: "1d", type: "json", fetchOptions: { headers } });
+
+async function loadProject({ repo, blurb, url }) {
+  const r = await api(`/repos/${USER}/${repo}`);
+  if (r.private) throw new Error(`${repo} is private; only public repos can be featured`);
+
+  // Date of the latest commit on the default branch (pushed_at also moves on
+  // pushes without new commits, so it isn't used here).
+  let lastCommit = null;
+  try {
+    const [c] = await api(`/repos/${USER}/${repo}/commits?per_page=1`);
+    lastCommit = c?.commit.committer.date ?? null;
+  } catch (err) {
+    if (!String(err.message).includes("409")) throw err; // 409 = empty repo
   }
-  return repos;
-}
 
-function shape(r, blurb) {
   return {
     name: r.name,
     description: blurb || r.description || "",
-    url: r.html_url,
-    homepage: r.homepage || null,
+    url: url || r.homepage || r.html_url,
+    sourceUrl: r.html_url,
     language: r.language,
-    stars: r.stargazers_count,
-    pushedAt: r.pushed_at,
+    lastCommit,
   };
 }
 
 export default async function () {
-  let repos;
+  const projects = config.projects ?? [];
+  const cutoff = Date.now() - (config.active_within_days ?? 365) * 86_400_000;
+
+  let loaded;
   try {
-    repos = await fetchRepos();
+    loaded = await Promise.all(projects.map(loadProject));
   } catch (err) {
     // Never deploy an empty project list from CI; locally, degrade gracefully.
     if (process.env.CI) throw err;
-    console.warn(`[github] fetch failed, building without GitHub data: ${err.message}`);
-    return { featured: [], recent: [] };
+    console.warn(`[github] fetch failed, building without projects: ${err.message}`);
+    return { featured: [] };
   }
 
-  const byName = new Map(repos.map((r) => [r.name, r]));
-  const featuredNames = new Set(config.featured.map((f) => f.repo));
+  const featured = loaded.filter((p) => p.lastCommit && new Date(p.lastCommit) >= cutoff);
+  const hidden = loaded.filter((p) => !featured.includes(p)).map((p) => p.name);
+  if (hidden.length) console.log(`[github] hidden (no commit in window): ${hidden.join(", ")}`);
 
-  const featured = config.featured
-    .filter((f) => byName.has(f.repo))
-    .map((f) => shape(byName.get(f.repo), f.blurb));
-
-  const recent = repos
-    .filter((r) => !r.fork && !r.archived && !featuredNames.has(r.name) && !config.exclude.includes(r.name))
-    .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
-    .slice(0, config.recentCount)
-    .map((r) => shape(r));
-
-  return { featured, recent };
+  return { featured };
 }
