@@ -18,3 +18,25 @@ projects:
   - repo: rogue
   - repo: liminal
   - repo: goosemas
+  - repo: matrix-llm-bot
+  - repo: led-controller
+    blurb: Rust web server for WS2812B LED strips on a Raspberry Pi, with hot-loaded Lua effects and crossfaded transitions.
+  - repo: claude-game-clones
+    blurb: Browser games built with Claude Code, mostly remakes of classics. Playable on desktop and phone.
+    url: https://mdellavo.github.io/claude-game-clones/
+  - repo: rogue2
+    blurb: Multiplayer sprite-based roguelike with a Rust/Tokio WebSocket backend and a TypeScript + WebGL frontend.
+
+# Also committed to in the last year, but not featured. Uncomment to add.
+#
+# The only recent commit in these is the bulk "Commit pending work in
+# progress" from 2026-12-02; earlier work is years old:
+#  - repo: rusty          # last other commit 2022
+#  - repo: peerdb         # 2021
+#  - repo: crashtv        # 2023
+#  - repo: alter-schema   # 2023
+#
+# Packaging, forks, and this site:
+#  - repo: homebrew-tap
+#  - repo: scoop-bucket
+#  - repo: Dispatcharr    # fork
