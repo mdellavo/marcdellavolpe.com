@@ -13,15 +13,30 @@ active_within_days: 365
 
 projects:
   - repo: xmas
+    blurb: A full-screen WebGL slideshow of cozy Christmas scenes, built with three.js, with falling snow, twinkling lights, synthesized carols, and a few hidden easter eggs.
+    url: https://xmas.quuux.org
   - repo: pass-macos
+    url: https://mdellavo.github.io/pass-macos/
   - repo: dm
     blurb: A tabletop role-playing game for a party of friends, played in the browser, with Claude as the Dungeon Master.
     url: https://dm.quuux.org
   - repo: markdown-viewer
+    blurb: Render Markdown with GitHub styling and live reload in your browser. Mermaid, math, and fully offline; a small, fast alternative to grip.
+    url: https://mdellavo.github.io/markdown-viewer/
   - repo: rogue
+    blurb: A roguelike with an asyncio Python backend and a JavaScript/WebSocket frontend.
+    # rogue.quuux.org has no valid HTTPS certificate yet; switch back once it does:
+    # url: https://rogue.quuux.org
+    url: https://github.com/mdellavo/rogue
   - repo: liminal
+    blurb: The liminal zone between sleep and wakefulness, in three.js.
+    # liminal.quuux.org has no valid HTTPS certificate yet; add once it does:
+    # url: https://liminal.quuux.org
   - repo: goosemas
+    blurb: Is it Goosemas? 🪿🎄 Tells you whether it's Goosemas, Goosemas Eve, or neither, with a live countdown.
+    url: https://goosemas.quuux.org
   - repo: matrix-llm-bot
+    blurb: A Rust Matrix chat bot with end-to-end encryption that uses Claude to classify messages and hold conversations, with memory, web search, and images.
   - repo: led-controller
     blurb: Rust web server for WS2812B LED strips on a Raspberry Pi, with hot-loaded Lua effects and crossfaded transitions.
   - repo: claude-game-clones
@@ -29,7 +44,6 @@ projects:
     url: https://mdellavo.github.io/claude-game-clones/
   - repo: rogue2
     blurb: Multiplayer sprite-based roguelike with a Rust/Tokio WebSocket backend and a TypeScript + WebGL frontend.
-
 # Also committed to in the last year, but not featured. Uncomment to add.
 #
 # The only recent commit in these is the bulk "Commit pending work in
