@@ -1,0 +1,13 @@
+{
+  "title": "Marc Della Volpe",
+  "tagline": "Software Engineer",
+  "description": "Marc Della Volpe — software engineer. Backend systems, infrastructure, and a lot of side projects.",
+  "url": "https://marcdellavolpe.com",
+  "email": "marc.dellavolpe@gmail.com",
+  "github": "mdellavo",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/mdellavo" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/mdellavo" },
+    { "label": "Résumé", "url": "/resume/" }
+  ]
+}
