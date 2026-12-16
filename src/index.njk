@@ -1,0 +1,51 @@
+---
+layout: base.njk
+bodyClass: home
+---
+<section class="hero">
+  <h1>Hi, I’m Marc.</h1>
+  <p class="lede">
+    I’m a software engineer who has spent most of my career on backend systems,
+    infrastructure, and keeping things running 24×7. Off the clock I build games,
+    tools, and odd little experiments — most of it open source.
+  </p>
+  <p class="cta">
+    <a class="button" href="https://github.com/{{ site.github }}">Code on GitHub</a>
+    <a class="button button--quiet" href="/resume/">Résumé</a>
+  </p>
+</section>
+
+{% if github.featured.length %}
+<section aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Projects</h2>
+  <ul class="cards" role="list">
+    {%- for p in github.featured %}
+    <li class="card">
+      <h3><a href="{{ p.homepage or p.url }}">{{ p.name }}</a></h3>
+      {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+      <p class="meta">
+        {% if p.language %}<span class="lang" data-lang="{{ p.language }}">{{ p.language }}</span>{% endif %}
+        <span>updated <time datetime="{{ p.pushedAt }}">{{ p.pushedAt | timeAgo }}</time></span>
+        {% if p.homepage %}<a href="{{ p.url }}">source</a>{% endif %}
+      </p>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if github.recent.length %}
+<section aria-labelledby="recent-heading">
+  <h2 id="recent-heading">Recently active</h2>
+  <ul class="recent" role="list">
+    {%- for r in github.recent %}
+    <li>
+      <a href="{{ r.url }}">{{ r.name }}</a>
+      {% if r.description %}<span class="muted">{{ r.description }}</span>{% endif %}
+      <span class="meta">{% if r.language %}<span class="lang" data-lang="{{ r.language }}">{{ r.language }}</span>{% endif %}<time datetime="{{ r.pushedAt }}">{{ r.pushedAt | monthYear }}</time></span>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p><a href="https://github.com/{{ site.github }}?tab=repositories">All repositories →</a></p>
+</section>
+{% endif %}
