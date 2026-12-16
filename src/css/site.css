@@ -253,11 +253,19 @@
       justify-content: space-between;
       gap: 0 var(--space-s);
       & span { color: var(--muted); font-size: var(--step--1); }
+      & + .role { margin-block-start: 0; }
     }
-    & .tech {
-      font-size: var(--step--1);
-      color: var(--muted);
-      &::before { content: "Technologies: "; font-weight: 600; color: var(--text); }
+    & .summary { font-size: var(--step-1); color: var(--muted); line-height: 1.5; }
+    & .skills {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 0.4em var(--space-s);
+      & dt { font-weight: 600; }
+      & dd { margin: 0; color: var(--muted); }
+    }
+    @media (width < 36rem) {
+      & .skills { grid-template-columns: 1fr; row-gap: 0; }
+      & .skills dd + dt { margin-block-start: 0.6em; }
     }
   }
 }
