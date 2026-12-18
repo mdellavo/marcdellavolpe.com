@@ -16,6 +16,7 @@ permalink: /resume/
 <p class="role"><strong>Lead Software Engineer</strong> <span>Oct 2024 – Present</span></p>
 <p class="role"><strong>Senior Software Engineer</strong> <span>May 2021 – Oct 2024</span></p>
 
+- Led the Data Residency project for the Core Data teams, deploying Core Data systems to additional regions
 - Led the redesign of event log storage for a system storing 100+ billion events per month, reducing compute and storage costs
 - Technical lead for a FoundationDB-backed key-value service powering high-throughput ML applications across the platform
 - Led MySQL infrastructure modernization: upgraded 100+ end-of-life clusters with zero downtime and migrated to AWS Graviton, cutting compute spend 20–30%
