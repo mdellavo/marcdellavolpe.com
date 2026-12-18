@@ -1,8 +1,9 @@
 # Featured projects on the home page.
 #
-# Projects are shown in this order, but only if the repo has had a commit
-# within the last `active_within_days` days. Inactive ones are hidden
-# automatically and reappear when you commit to them again.
+# Projects are sorted by their latest commit, most recent first, and only
+# shown if the repo has had a commit within the last `active_within_days`
+# days. Inactive ones are hidden automatically and reappear when you commit
+# to them again. The order of this list doesn't matter.
 #
 # Fields:
 #   repo:  GitHub repo name under github.com/mdellavo (required)
@@ -28,10 +29,6 @@ projects:
     # rogue.quuux.org has no valid HTTPS certificate yet; switch back once it does:
     # url: https://rogue.quuux.org
     url: https://github.com/mdellavo/rogue
-  - repo: liminal
-    blurb: The liminal zone between sleep and wakefulness, in three.js.
-    # liminal.quuux.org has no valid HTTPS certificate yet; add once it does:
-    # url: https://liminal.quuux.org
   - repo: goosemas
     blurb: Is it Goosemas? 🪿🎄 Tells you whether it's Goosemas, Goosemas Eve, or neither, with a live countdown.
     url: https://goosemas.quuux.org
@@ -57,3 +54,7 @@ projects:
 #  - repo: homebrew-tap
 #  - repo: scoop-bucket
 #  - repo: Dispatcharr    # fork
+#
+# Removed from the home page:
+#  - repo: liminal
+#    blurb: The liminal zone between sleep and wakefulness, in three.js.
