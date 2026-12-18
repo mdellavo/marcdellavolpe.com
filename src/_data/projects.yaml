@@ -25,6 +25,12 @@ projects:
     pin: top
     blurb: Render Markdown with GitHub styling and live reload in your browser. Mermaid, math, and fully offline; a small, fast alternative to grip.
     url: https://mdellavo.github.io/markdown-viewer/
+  - repo: fdb-gateway
+    pin: top
+    blurb: A gRPC gateway for FoundationDB in Rust (Tokio + Tonic), with a stateful transaction API so clients don't need the FDB client library. TypeScript, Python, and Rust clients.
+  - repo: budget
+    pin: top
+    blurb: A personal finance app that imports bank and credit card CSVs, auto-categorizes transactions with Claude, and surfaces spending insights.
   - repo: claude-game-clones
     pin: top
     blurb: Browser games built with Claude Code, mostly remakes of classics. Playable on desktop and phone.
