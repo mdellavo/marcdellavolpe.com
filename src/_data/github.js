@@ -1,6 +1,6 @@
 // Builds the featured project list from src/_data/projects.yaml plus the
 // GitHub API, at build time. Only repos with a commit inside the configured
-// window are returned. Locally, API responses are cached in .cache/ for a day;
+// window are returned, most recently committed first. Locally, API responses are cached in .cache/ for a day;
 // the nightly CI build picks up new commits automatically.
 import Fetch from "@11ty/eleventy-fetch";
 import yaml from "js-yaml";
@@ -53,7 +53,9 @@ export default async function () {
     return { featured: [] };
   }
 
-  const featured = loaded.filter((p) => p.lastCommit && new Date(p.lastCommit) >= cutoff);
+  const featured = loaded
+    .filter((p) => p.lastCommit && new Date(p.lastCommit) >= cutoff)
+    .sort((a, b) => new Date(b.lastCommit) - new Date(a.lastCommit));
   const hidden = loaded.filter((p) => !featured.includes(p)).map((p) => p.name);
   if (hidden.length) console.log(`[github] hidden (no commit in window): ${hidden.join(", ")}`);
 
