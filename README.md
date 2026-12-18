@@ -13,6 +13,6 @@ Set `GITHUB_TOKEN` (e.g. `GITHUB_TOKEN=$(gh auth token) npm start`) to avoid the
 
 - **Featured projects:** `src/_data/projects.yaml` (only repos with a commit in the last year are shown)
 - **Name, links, email:** `src/_data/site.json`
-- **Styles:** `src/css/site.css` (plain modern CSS: layers, nesting, `light-dark()`, container queries)
+- **Styles:** `src/css/site.css` (plain modern CSS: layers, nesting, oklch colors, container queries; light theme only)
 
 Deploys run on every push to `master`, nightly (so projects appear or drop off as commit activity changes), and on demand from the Actions tab.
