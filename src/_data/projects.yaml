@@ -1,46 +1,65 @@
 # Featured projects on the home page.
 #
-# Projects are sorted by their latest commit, most recent first, and only
-# shown if the repo has had a commit within the last `active_within_days`
-# days. Inactive ones are hidden automatically and reappear when you commit
-# to them again. The order of this list doesn't matter.
+# Only repos with a commit within the last `active_within_days` days are
+# shown. Inactive ones are hidden automatically and reappear when you commit
+# to them again.
+#
+# Order on the page: projects with `pin: top` first, in the order listed here;
+# then unpinned projects, most recent commit first; then `pin: bottom`
+# projects, in the order listed here.
 #
 # Fields:
 #   repo:  GitHub repo name under github.com/mdellavo (required)
 #   blurb: description to show instead of the GitHub description (optional)
 #   url:   link for the card title instead of the repo homepage (optional)
+#   pin:   top or bottom, to fix a project's place in that order (optional)
 
 active_within_days: 365
 
 projects:
-  - repo: xmas
-    blurb: A full-screen WebGL slideshow of cozy Christmas scenes, built with three.js, with falling snow, twinkling lights, synthesized carols, and a few hidden easter eggs.
-    url: https://xmas.quuux.org
+  # Pinned to the top, in this order
   - repo: pass-macos
+    pin: top
     url: https://mdellavo.github.io/pass-macos/
-  - repo: dm
-    blurb: A tabletop role-playing game for a party of friends, played in the browser, with Claude as the Dungeon Master.
-    url: https://dm.quuux.org
   - repo: markdown-viewer
+    pin: top
     blurb: Render Markdown with GitHub styling and live reload in your browser. Mermaid, math, and fully offline; a small, fast alternative to grip.
     url: https://mdellavo.github.io/markdown-viewer/
+  - repo: claude-game-clones
+    pin: top
+    blurb: Browser games built with Claude Code, mostly remakes of classics. Playable on desktop and phone.
+    url: https://mdellavo.github.io/claude-game-clones/
+  - repo: dm
+    pin: top
+    blurb: A tabletop role-playing game for a party of friends, played in the browser, with Claude as the Dungeon Master.
+    url: https://dm.quuux.org
+  - repo: led-controller
+    pin: top
+    blurb: Rust web server for WS2812B LED strips on a Raspberry Pi, with hot-loaded Lua effects and crossfaded transitions.
+  - repo: matrix-llm-bot
+    pin: top
+    blurb: A Rust Matrix chat bot with end-to-end encryption that uses Claude to classify messages and hold conversations, with memory, web search, and images.
+  - repo: rogue2
+    pin: top
+    blurb: Multiplayer sprite-based roguelike with a Rust/Tokio WebSocket backend and a TypeScript + WebGL frontend.
+
+  # Not pinned: sorted by latest commit, between the top and bottom groups
   - repo: rogue
     blurb: A roguelike with an asyncio Python backend and a JavaScript/WebSocket frontend.
     # rogue.quuux.org has no valid HTTPS certificate yet; switch back once it does:
     # url: https://rogue.quuux.org
     url: https://github.com/mdellavo/rogue
+
+  # Pinned to the bottom, in this order
+  - repo: xmas
+    pin: bottom
+    blurb: A full-screen WebGL slideshow of cozy Christmas scenes, built with three.js, with falling snow, twinkling lights, synthesized carols, and a few hidden easter eggs.
+    url: https://xmas.quuux.org
   - repo: goosemas
+    pin: bottom
     blurb: Is it Goosemas? 🪿🎄 Tells you whether it's Goosemas, Goosemas Eve, or neither, with a live countdown.
     url: https://goosemas.quuux.org
-  - repo: matrix-llm-bot
-    blurb: A Rust Matrix chat bot with end-to-end encryption that uses Claude to classify messages and hold conversations, with memory, web search, and images.
-  - repo: led-controller
-    blurb: Rust web server for WS2812B LED strips on a Raspberry Pi, with hot-loaded Lua effects and crossfaded transitions.
-  - repo: claude-game-clones
-    blurb: Browser games built with Claude Code, mostly remakes of classics. Playable on desktop and phone.
-    url: https://mdellavo.github.io/claude-game-clones/
-  - repo: rogue2
-    blurb: Multiplayer sprite-based roguelike with a Rust/Tokio WebSocket backend and a TypeScript + WebGL frontend.
+
 # Also committed to in the last year, but not featured. Uncomment to add.
 #
 # The only recent commit in these is the bulk "Commit pending work in

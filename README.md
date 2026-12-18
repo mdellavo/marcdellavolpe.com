@@ -11,7 +11,7 @@ npm run build    # output in _site/
 GitHub data is fetched at build time (`src/_data/github.js`) and cached in `.cache/` for a day.
 Set `GITHUB_TOKEN` (e.g. `GITHUB_TOKEN=$(gh auth token) npm start`) to avoid the unauthenticated rate limit.
 
-- **Featured projects:** `src/_data/projects.yaml` (only repos with a commit in the last year are shown, most recent first)
+- **Featured projects:** `src/_data/projects.yaml` (only repos with a commit in the last year are shown; order with `pin: top`/`pin: bottom`, the rest sort by latest commit)
 - **Name, links, email:** `src/_data/site.json`
 - **Styles:** `src/css/site.css` (plain modern CSS: layers, nesting, oklch colors, container queries; light theme only)
 

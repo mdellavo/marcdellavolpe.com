@@ -1,6 +1,8 @@
 // Builds the featured project list from src/_data/projects.yaml plus the
 // GitHub API, at build time. Only repos with a commit inside the configured
-// window are returned, most recently committed first. Locally, API responses are cached in .cache/ for a day;
+// window are returned: `pin: top` ones in YAML order, then the rest by latest
+// commit (newest first), then `pin: bottom` ones in YAML order. Locally, API
+// responses are cached in .cache/ for a day;
 // the nightly CI build picks up new commits automatically.
 import Fetch from "@11ty/eleventy-fetch";
 import yaml from "js-yaml";
@@ -15,7 +17,7 @@ if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITH
 const api = (path) =>
   Fetch(`https://api.github.com${path}`, { duration: "1d", type: "json", fetchOptions: { headers } });
 
-async function loadProject({ repo, blurb, url }) {
+async function loadProject({ repo, blurb, url, pin }) {
   const r = await api(`/repos/${USER}/${repo}`);
   if (r.private) throw new Error(`${repo} is private; only public repos can be featured`);
 
@@ -36,6 +38,7 @@ async function loadProject({ repo, blurb, url }) {
     sourceUrl: r.html_url,
     language: r.language,
     lastCommit,
+    pin: pin ?? null,
   };
 }
 
@@ -53,9 +56,16 @@ export default async function () {
     return { featured: [] };
   }
 
-  const featured = loaded
-    .filter((p) => p.lastCommit && new Date(p.lastCommit) >= cutoff)
-    .sort((a, b) => new Date(b.lastCommit) - new Date(a.lastCommit));
+  for (const p of projects) {
+    if (p.pin && !["top", "bottom"].includes(p.pin)) throw new Error(`${p.repo}: pin must be top or bottom, not "${p.pin}"`);
+  }
+  const active = loaded.filter((p) => p.lastCommit && new Date(p.lastCommit) >= cutoff);
+  // Pinned groups keep their YAML order; the rest go by latest commit, newest first.
+  const featured = [
+    ...active.filter((p) => p.pin === "top"),
+    ...active.filter((p) => !p.pin).sort((a, b) => new Date(b.lastCommit) - new Date(a.lastCommit)),
+    ...active.filter((p) => p.pin === "bottom"),
+  ];
   const hidden = loaded.filter((p) => !featured.includes(p)).map((p) => p.name);
   if (hidden.length) console.log(`[github] hidden (no commit in window): ${hidden.join(", ")}`);
 
