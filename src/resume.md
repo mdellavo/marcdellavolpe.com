@@ -16,7 +16,7 @@ permalink: /resume/
 <p class="role"><strong>Lead Software Engineer</strong> <span>Oct 2024 – Present</span></p>
 <p class="role"><strong>Senior Software Engineer</strong> <span>May 2021 – Oct 2024</span></p>
 
-- Led the Data Residency program for Core Data, deploying its systems to additional regions so customers with data-location requirements can keep their data in-region
+- Led the Data Residency program for Core Data, launching an EU region so EU customers can meet GDPR requirements and Klaviyo meets its obligations as a data processor
 - Cut compute and storage costs by leading the redesign of event log storage for 100+ billion events per month
 - Designed and built a quotas and rate limiting system that protects platform stability and enforces fair usage across customers
 - Technical lead for a FoundationDB-backed key-value service that powers high-throughput ML features across the product
