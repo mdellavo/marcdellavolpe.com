@@ -1,14 +1,14 @@
 ---
 layout: base.njk
 title: Résumé
-description: Résumé of Marc Della Volpe, lead software engineer specializing in distributed systems, databases, and infrastructure.
+description: Résumé of Marc Della Volpe, lead software engineer who scales platforms while cutting cost and improving reliability.
 bodyClass: prose resume
 permalink: /resume/
 ---
 
 # Résumé
 
-<p class="summary">Lead software engineer with 15+ years building and operating mission-critical systems across healthcare, SaaS, and communications. I focus on distributed systems, database architecture, and infrastructure: scaling platforms while cutting cost and improving reliability.</p>
+<p class="summary">Lead software engineer with 15+ years building and running mission-critical platforms in SaaS, healthcare, and communications. I turn infrastructure work into business results: lower cloud spend, higher availability, and the scale and compliance that let a product reach new customers and markets.</p>
 
 ## Experience
 
@@ -16,41 +16,41 @@ permalink: /resume/
 <p class="role"><strong>Lead Software Engineer</strong> <span>Oct 2024 – Present</span></p>
 <p class="role"><strong>Senior Software Engineer</strong> <span>May 2021 – Oct 2024</span></p>
 
-- Led the Data Residency project for the Core Data teams, deploying Core Data systems to additional regions
-- Led the redesign of event log storage for a system storing 100+ billion events per month, reducing compute and storage costs
-- Designed and implemented a quotas and rate limiting system
-- Technical lead for a FoundationDB-backed key-value service powering high-throughput ML applications across the platform
-- Led MySQL infrastructure modernization: upgraded 100+ end-of-life clusters with zero downtime and migrated to AWS Graviton, cutting compute spend 20–30%
-- Designed sharding for the email consent database, enabling horizontal scaling for systems processing millions of updates per day
-- Led the backdated consent project and the anti-abuse system integration
-- Mentored junior engineers and took part in incident response, sustaining 99.9%+ availability
+- Led the Data Residency program for Core Data, deploying its systems to additional regions so customers with data-location requirements can keep their data in-region
+- Cut compute and storage costs by leading the redesign of event log storage for 100+ billion events per month
+- Designed and built a quotas and rate limiting system that protects platform stability and enforces fair usage across customers
+- Technical lead for a FoundationDB-backed key-value service that powers high-throughput ML features across the product
+- Cut MySQL compute spend 20–30% by migrating to AWS Graviton, and upgraded 100+ end-of-life clusters with zero downtime
+- Sharded the email consent database so it scales with customer growth, handling millions of updates per day
+- Led the backdated consent project and the anti-abuse system integration, supporting consent compliance and platform trust
+- Kept the platform at 99.9%+ availability through incident response, and mentored junior engineers
 
 ### Cureatr
 <p class="role"><strong>Staff Software Engineer</strong> <span>Dec 2013 – May 2021</span></p>
 
 - Designed a medication safety system that flags dangerous drug interactions, protecting 50,000+ patients from adverse events
-- Architected an ETL pipeline processing millions of healthcare records per day with 99.9% accuracy
-- Built a secure SFTP-to-S3 server for HIPAA-compliant PHI transfers from 20+ hospital partners
-- Prototyped a computer vision system (TensorFlow, OpenCV) that identifies medications from photos, cutting manual entry time 60%
-- Owned CI/CD infrastructure, enabling zero-downtime deployments and daily releases
-- Served on the operations, security, and change management teams, keeping a 24x7 healthcare platform at 99.9% uptime; HIPAA certified for PHI handling
+- Architected an ETL pipeline that processes millions of healthcare records per day at 99.9% accuracy
+- Onboarded 20+ hospital partners with a HIPAA-compliant SFTP-to-S3 service for secure patient data transfer
+- Cut manual medication entry time 60% with a computer vision prototype (TensorFlow, OpenCV) that identifies medications from photos
+- Moved the team to daily, zero-downtime releases by owning CI/CD infrastructure
+- Kept a 24x7 healthcare platform at 99.9% uptime on the operations, security, and change management teams; HIPAA certified
 
 ### Minus Inc.
 <p class="role"><strong>Principal Software Engineer</strong> <span>Sep 2012 – Dec 2013</span></p>
 
-- Led Android client development for a real-time chat app serving millions of users
+- Led Android client development for a real-time chat app with millions of users
 
 ### OpenCrowd Inc.
 <p class="role"><strong>Senior Software Developer</strong> <span>Feb 2012 – Sep 2012</span></p>
 
-- Led development on enterprise projects for e-commerce and financial services clients
+- Led delivery of enterprise projects for e-commerce and financial services clients
 
 ### Infinite Conferencing
 <p class="role"><strong>Manager of Product Development</strong> <span>Apr 2008 – Feb 2012</span></p>
 
 - Managed a 5-person engineering team owning the full software lifecycle for a 24x7 conferencing service
-- Redesigned provisioning and billing: account setup went from 48 hours to real time, and billing runs from 2+ weeks to hours
-- Built PCI-compliant payment processing and an automated reservation system handling hundreds of thousands of calls per month
+- Cut account setup from 48 hours to real time and billing runs from 2+ weeks to hours by redesigning provisioning and billing
+- Built PCI-compliant payment processing and an automated reservation system for hundreds of thousands of calls per month
 
 ## Education
 
