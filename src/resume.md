@@ -46,7 +46,8 @@ permalink: /resume/
 - Led delivery of enterprise projects for e-commerce and financial services clients
 
 ### Infinite Conferencing
-<p class="role"><strong>Manager of Product Development</strong> <span>Apr 2008 – Feb 2012</span></p>
+<p class="role"><strong>Manager of Product Development</strong> <span>Sep 2010 – Feb 2012</span></p>
+<p class="role"><strong>Senior Software Engineer</strong> <span>Apr 2008 – Feb 2012</span></p>
 
 - Managed a 5-person engineering team owning the full software lifecycle for a 24x7 conferencing service
 - Cut account setup from 48 hours to real time and billing runs from 2+ weeks to hours by redesigning provisioning and billing
