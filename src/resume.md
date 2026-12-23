@@ -13,7 +13,7 @@ permalink: /resume/
 ## Experience
 
 ### Klaviyo
-<p class="role"><strong>Lead Software Engineer</strong> <span>Oct 2024 – Present</span></p>
+<p class="role"><strong>Lead Software Engineer</strong> <span>Sep 2024 – Present</span></p>
 <p class="role"><strong>Senior Software Engineer</strong> <span>May 2021 – Oct 2024</span></p>
 
 - Led the Data Residency program for Core Data, launching an EU region so EU customers can meet GDPR requirements and Klaviyo meets its obligations as a data processor
@@ -26,7 +26,7 @@ permalink: /resume/
 - Kept the platform at 99.9%+ availability through incident response, and mentored junior engineers
 
 ### Cureatr
-<p class="role"><strong>Staff Software Engineer</strong> <span>Dec 2013 – May 2021</span></p>
+<p class="role"><strong>Staff Software Engineer</strong> <span>Dec 2013 – Apr 2021</span></p>
 
 - Designed a medication safety system that flags dangerous drug interactions, protecting 50,000+ patients from adverse events
 - Architected an ETL pipeline that processes millions of healthcare records per day at 99.9% accuracy
@@ -36,7 +36,7 @@ permalink: /resume/
 - Kept a 24x7 healthcare platform at 99.9% uptime on the operations, security, and change management teams; HIPAA certified
 
 ### Minus Inc.
-<p class="role"><strong>Principal Software Engineer</strong> <span>Sep 2012 – Dec 2013</span></p>
+<p class="role"><strong>Principal Software Engineer</strong> <span>Sep 2012 – Nov 2013</span></p>
 
 - Led Android client development for a real-time chat app with millions of users
 
