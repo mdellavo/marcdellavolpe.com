@@ -27,9 +27,11 @@ projects:
     url: https://mdellavo.github.io/markdown-viewer/
   - repo: fdb-gateway
     pin: top
+    url: https://mdellavo.github.io/fdb-gateway/
     blurb: A gRPC gateway for FoundationDB in Rust (Tokio + Tonic), with a stateful transaction API so clients don't need the FDB client library. TypeScript, Python, and Rust clients.
   - repo: budget
     pin: top
+    url: https://mdellavo.github.io/budget/
     blurb: A personal finance app that imports bank and credit card CSVs, auto-categorizes transactions with Claude, and surfaces spending insights.
   - repo: claude-game-clones
     pin: top
@@ -41,12 +43,15 @@ projects:
     url: https://dm.quuux.org
   - repo: led-controller
     pin: top
+    url: https://mdellavo.github.io/led-controller/
     blurb: Rust web server for WS2812B LED strips on a Raspberry Pi, with hot-loaded Lua effects and crossfaded transitions.
   - repo: matrix-llm-bot
     pin: top
+    url: https://mdellavo.github.io/matrix-llm-bot/
     blurb: A Rust Matrix chat bot with end-to-end encryption that uses Claude to classify messages and hold conversations, with memory, web search, and images.
   - repo: rogue2
     pin: top
+    url: https://mdellavo.github.io/rogue2/
     blurb: Multiplayer sprite-based roguelike with a Rust/Tokio WebSocket backend and a TypeScript + WebGL frontend.
 
   # Not pinned: sorted by latest commit, between the top and bottom groups
@@ -54,7 +59,7 @@ projects:
     blurb: A roguelike with an asyncio Python backend and a JavaScript/WebSocket frontend.
     # rogue.quuux.org has no valid HTTPS certificate yet; switch back once it does:
     # url: https://rogue.quuux.org
-    url: https://github.com/mdellavo/rogue
+    url: https://mdellavo.github.io/rogue/
 
   # Pinned to the bottom, in this order
   - repo: xmas
